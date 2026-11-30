@@ -1,0 +1,572 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080c14"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Relatório de acessos</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+        color: var(--haila-text-primary);
+        background:
+          radial-gradient(900px 480px at 12% -10%, rgba(139, 92, 246, 0.16), transparent 65%),
+          radial-gradient(700px 420px at 95% 8%, rgba(6, 182, 212, 0.1), transparent 60%),
+          var(--haila-canvas);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .shell {
+        width: min(1180px, 100% - 2rem);
+        margin-inline: auto;
+        padding-block: clamp(1.5rem, 4vw, 3.5rem);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .brand img {
+        display: block;
+        width: 124px;
+        height: auto;
+      }
+
+      .gate {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+      }
+
+      .gate-card {
+        width: min(440px, 100%);
+        padding: clamp(1.75rem, 5vw, 2.75rem);
+        border: 1px solid var(--haila-border-default);
+        border-radius: var(--haila-radius-xl);
+        background:
+          linear-gradient(180deg, rgba(30, 41, 59, 0.62), rgba(18, 26, 42, 0.94));
+        box-shadow: var(--haila-shadow-lg);
+      }
+
+      .eyebrow {
+        margin: 1.5rem 0 0.35rem;
+        color: var(--haila-info-soft);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2 {
+        font-family: 'Space Grotesk Variable', system-ui, sans-serif;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+
+      .gate h1 {
+        font-size: clamp(1.35rem, 4vw, 1.75rem);
+        line-height: 1.2;
+      }
+
+      .muted {
+        color: var(--haila-text-secondary);
+      }
+
+      .gate .muted {
+        margin: 0.6rem 0 1.75rem;
+        font-size: 0.92rem;
+        line-height: 1.55;
+      }
+
+      .gate label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--haila-text-secondary);
+      }
+
+      .field {
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      input[type='password'] {
+        width: 100%;
+        padding: 0.8rem 0.95rem;
+        border: 1px solid var(--haila-border-strong);
+        border-radius: var(--haila-radius-md);
+        background: rgba(8, 12, 20, 0.75);
+        color: var(--haila-text-primary);
+        font: inherit;
+        font-size: 1rem;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      input[type='password']:focus-visible {
+        outline: none;
+        border-color: var(--haila-primary);
+        box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.22);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0.7rem 1.2rem;
+        border: 0;
+        border-radius: var(--haila-radius-md);
+        background: linear-gradient(135deg, #ff6a1a, #fa8b3d);
+        color: #1a0d05;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+        transition: filter 0.15s ease, transform 0.15s ease;
+      }
+
+      .btn:hover {
+        filter: brightness(1.06);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn:disabled {
+        cursor: progress;
+        filter: grayscale(0.35) brightness(0.85);
+      }
+
+      .error {
+        margin: 0.9rem 0 0;
+        color: #fecaca;
+        font-size: 0.86rem;
+      }
+
+      .hint {
+        margin: 1.4rem 0 0;
+        color: var(--haila-text-muted);
+        font-size: 0.75rem;
+        line-height: 1.5;
+      }
+
+      /* ---------- relatório ---------- */
+
+      .report-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .report-title {
+        margin-top: 1.1rem;
+        font-size: clamp(1.6rem, 4vw, 2.35rem);
+        line-height: 1.1;
+      }
+
+      .report-title:focus {
+        outline: none;
+      }
+
+      .report-title:focus-visible {
+        outline: 2px solid var(--haila-primary);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      .report-subtitle {
+        margin: 0.45rem 0 0;
+        color: var(--haila-text-secondary);
+        font-size: 0.95rem;
+      }
+
+      .report-id {
+        display: inline-block;
+        margin-top: 0.7rem;
+        padding: 0.24rem 0.55rem;
+        border: 1px solid var(--haila-border-subtle);
+        border-radius: var(--haila-radius-sm);
+        background: rgba(8, 12, 20, 0.55);
+        color: var(--haila-text-secondary);
+        font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.02em;
+        word-break: break-all;
+      }
+
+      .source {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.42rem 0.7rem;
+        border: 1px solid var(--haila-border-default);
+        border-radius: var(--haila-radius-full);
+        color: var(--haila-text-secondary);
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+
+      .source::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--haila-success);
+        box-shadow: 0 0 0 3px rgba(109, 217, 159, 0.16);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .stat {
+        padding: 0.95rem 1rem;
+        border: 1px solid var(--haila-border-default);
+        border-radius: var(--haila-radius-lg);
+        background: linear-gradient(180deg, rgba(30, 41, 59, 0.5), rgba(18, 26, 42, 0.78));
+      }
+
+      .stat-label {
+        margin: 0;
+        color: var(--haila-text-muted);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .stat-value {
+        margin: 0.4rem 0 0;
+        font-family: 'Space Grotesk Variable', system-ui, sans-serif;
+        font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .stat-value small {
+        display: block;
+        margin-top: 0.2rem;
+        color: var(--haila-text-muted);
+        font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+        font-size: 0.7rem;
+        font-weight: 500;
+      }
+
+      .table-card {
+        border: 1px solid var(--haila-border-default);
+        border-radius: var(--haila-radius-xl);
+        background: rgba(9, 14, 24, 0.72);
+        overflow: hidden;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+      }
+
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 0.75rem 0.6rem;
+        border-bottom: 1px solid var(--haila-border-strong);
+        background: #0d1523;
+        color: var(--haila-text-secondary);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-align: left;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      tbody td {
+        padding: 0.55rem 0.6rem;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        color: var(--haila-text-primary);
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+
+      tbody tr:nth-child(even) {
+        background: rgba(148, 163, 184, 0.025);
+      }
+
+      tbody tr:hover {
+        background: rgba(6, 182, 212, 0.06);
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      /* A foto fica sempre visível mesmo com a tabela rolando na horizontal. */
+      thead th:last-child {
+        right: 0;
+        z-index: 3;
+        background: #0d1523;
+      }
+
+      tbody td:last-child {
+        position: sticky;
+        right: 0;
+        background: #0a1019;
+        box-shadow: -10px 0 14px -12px rgba(0, 0, 0, 0.9);
+      }
+
+      tbody tr:nth-child(even) td:last-child {
+        background: #0c121c;
+      }
+
+      tbody tr:hover td:last-child {
+        background: #0a1620;
+      }
+
+      .num {
+        color: var(--haila-text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mono {
+        font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+        font-size: 0.73rem;
+        letter-spacing: 0.01em;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+        padding: 0.18rem 0.45rem;
+        border: 1px solid rgba(6, 182, 212, 0.28);
+        border-radius: var(--haila-radius-full);
+        background: rgba(6, 182, 212, 0.09);
+        color: #a5f3fc;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .tag::before {
+        content: '';
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--haila-info-soft);
+      }
+
+      .thumb {
+        display: block;
+        width: 72px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid var(--haila-border-strong);
+        border-radius: 7px;
+        background: #0b111b;
+        overflow: hidden;
+        cursor: zoom-in;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .thumb:hover {
+        border-color: var(--haila-info-soft);
+        transform: translateY(-1px);
+      }
+
+      .thumb:focus-visible {
+        outline: 2px solid var(--haila-primary);
+        outline-offset: 2px;
+      }
+
+      .no-photo {
+        color: var(--haila-text-muted);
+        font-size: 0.74rem;
+      }
+
+      .report-foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+        color: var(--haila-text-muted);
+        font-size: 0.72rem;
+      }
+
+      dialog {
+        width: min(880px, calc(100% - 2rem));
+        padding: 0;
+        border: 1px solid var(--haila-border-strong);
+        border-radius: var(--haila-radius-lg);
+        background: #0b111b;
+        color: var(--haila-text-primary);
+        box-shadow: var(--haila-shadow-lg);
+      }
+
+      dialog::backdrop {
+        background: rgba(2, 6, 12, 0.78);
+        backdrop-filter: blur(3px);
+      }
+
+      .lightbox-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.7rem 0.8rem 0.7rem 1rem;
+        border-bottom: 1px solid var(--haila-border-default);
+      }
+
+      .lightbox-title {
+        margin: 0;
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+
+      .lightbox-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .link {
+        color: var(--haila-info-soft);
+        font-size: 0.78rem;
+        text-decoration: none;
+      }
+
+      .link:hover {
+        text-decoration: underline;
+      }
+
+      .icon-btn {
+        display: inline-grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--haila-border-default);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--haila-text-secondary);
+        font-size: 1.15rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .icon-btn:hover {
+        color: var(--haila-text-primary);
+        border-color: var(--haila-border-strong);
+      }
+
+      .lightbox-img {
+        display: block;
+        width: 100%;
+        max-height: min(72vh, 640px);
+        object-fit: contain;
+        background: #000;
+      }
+
+      .lightbox-caption {
+        margin: 0;
+        padding: 0.65rem 1rem 0.85rem;
+        color: var(--haila-text-secondary);
+        font-size: 0.76rem;
+      }
+
+      @media (max-width: 1200px) {
+        table {
+          font-size: 0.76rem;
+        }
+
+        thead th,
+        tbody td {
+          padding-inline: 0.6rem;
+        }
+
+        .tag {
+          padding: 0.15rem 0.42rem;
+          font-size: 0.68rem;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .shell {
+          width: calc(100% - 1.25rem);
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .source {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          color: #111;
+        }
+
+        .source,
+        .thumb {
+          display: none;
+        }
+
+        .table-card {
+          border-color: #ddd;
+          background: #fff;
+        }
+
+        tbody td,
+        thead th {
+          color: #111;
+          background: #fff;
+        }
+      }
+    </style><link rel="stylesheet" href="/_astro/tokens.BrUkRaUu.css"></head><body><main id="app"><section id="gate" class="gate" aria-labelledby="gate-title"><div class="gate-card"><span class="brand"><img src="/haila-logo.svg" alt="Haila" width="124" height="28"></span><p class="eyebrow">Relatório protegido</p><h1 id="gate-title">Acessos por reconhecimento facial</h1><p class="muted">Digite a senha para carregar o relatório.</p><form id="gate-form" novalidate><label for="gate-password">Senha de acesso</label><div class="field"><input id="gate-password" name="password" type="password" autocomplete="current-password" required autofocus><button id="gate-submit" class="btn" type="submit">Acessar relatório</button></div><p id="gate-error" class="error" role="alert" hidden></p></form><p class="hint">Conteúdo restrito. A senha não é armazenada nem enviada a servidor.</p></div></section><section id="report" class="shell" hidden aria-labelledby="report-title"><header class="report-head"><div><span class="brand"><img src="/haila-logo.svg" alt="Haila" width="124" height="28"></span><h1 id="report-title" class="report-title" tabindex="-1">—</h1><p class="report-subtitle">Acessos autenticados por face</p><code id="report-id" class="report-id">—</code></div><span class="source">Terminal facial · ISAPI</span></header><div class="stats"><div class="stat"><p class="stat-label">Entradas</p><p id="stat-total" class="stat-value">—</p></div><div class="stat"><p class="stat-label">Período</p><p id="stat-period" class="stat-value">—</p></div><div class="stat"><p class="stat-label">Primeira entrada</p><p id="stat-first" class="stat-value">—</p></div><div class="stat"><p class="stat-label">Última entrada</p><p id="stat-last" class="stat-value">—</p></div></div><div class="table-card"><div class="table-wrap"><table><thead><tr><th scope="col">Nº</th><th scope="col">ID do funcionário</th><th scope="col">Nome</th><th scope="col">Nº do cartão</th><th scope="col">ID do leitor de cartão</th><th scope="col">Tipos de evento</th><th scope="col">Hora</th><th scope="col">IP do host remoto</th><th scope="col">Operação</th></tr></thead><tbody id="report-rows"></tbody></table></div></div><footer class="report-foot"><span id="report-generated">—</span><span>Fonte: terminal facial (ISAPI)</span></footer></section><dialog id="lightbox" aria-labelledby="lightbox-title"><div class="lightbox-head"><p id="lightbox-title" class="lightbox-title">Foto do acesso</p><div class="lightbox-actions"><a id="lightbox-open" class="link" href="#" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a><button id="lightbox-close" class="icon-btn" type="button" aria-label="Fechar">×</button></div></div><img id="lightbox-img" class="lightbox-img" alt=""><p id="lightbox-caption" class="lightbox-caption"></p></dialog><noscript><p class="shell muted">Ative o JavaScript para visualizar o relatório.</p></noscript></main><script type="module" src="/_astro/relatorio-adriana.astro_astro_type_script_index_0_lang.DhppnsPL.js"></script></body></html>

@@ -294,7 +294,7 @@
         position: sticky;
         top: 0;
         z-index: 1;
-        padding: 0.75rem 0.6rem;
+        padding: 0.75rem 0.55rem;
         border-bottom: 1px solid var(--haila-border-strong);
         background: #0d1523;
         color: var(--haila-text-secondary);
@@ -307,7 +307,7 @@
       }
 
       tbody td {
-        padding: 0.55rem 0.6rem;
+        padding: 0.55rem 0.55rem;
         border-bottom: 1px solid rgba(148, 163, 184, 0.08);
         color: var(--haila-text-primary);
         vertical-align: middle;
@@ -324,28 +324,6 @@
 
       tbody tr:last-child td {
         border-bottom: 0;
-      }
-
-      /* A foto fica sempre visível mesmo com a tabela rolando na horizontal. */
-      thead th:last-child {
-        right: 0;
-        z-index: 3;
-        background: #0d1523;
-      }
-
-      tbody td:last-child {
-        position: sticky;
-        right: 0;
-        background: #0a1019;
-        box-shadow: -10px 0 14px -12px rgba(0, 0, 0, 0.9);
-      }
-
-      tbody tr:nth-child(even) td:last-child {
-        background: #0c121c;
-      }
-
-      tbody tr:hover td:last-child {
-        background: #0a1620;
       }
 
       .num {
@@ -524,6 +502,46 @@
       @media (max-width: 860px) {
         .stats {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      /* Em telas menores, prioriza nome, hora e foto; o restante segue no desktop. */
+      @media (max-width: 1210px) {
+        thead th:nth-child(2),
+        tbody td:nth-child(2),
+        thead th:nth-child(4),
+        tbody td:nth-child(4),
+        thead th:nth-child(5),
+        tbody td:nth-child(5),
+        thead th:nth-child(8),
+        tbody td:nth-child(8) {
+          display: none;
+        }
+
+        table {
+          font-size: 0.74rem;
+        }
+
+        .tag {
+          font-size: 0.66rem;
+        }
+      }
+
+      @media (max-width: 560px) {
+        thead th:nth-child(1),
+        tbody td:nth-child(1),
+        thead th:nth-child(6),
+        tbody td:nth-child(6) {
+          display: none;
+        }
+
+        table {
+          font-size: 0.72rem;
+        }
+
+        .thumb {
+          width: 64px;
+          height: 36px;
         }
       }
 
